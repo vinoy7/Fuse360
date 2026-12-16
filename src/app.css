@@ -60,3 +60,14 @@ body {
 	--Grey-White: #FFF;
 	
   }
+
+/* PROTO: squircle corners (corner smoothing) on everything that has a corner
+   radius, using the browser's own corner-shape. Borders, shadows, popups and
+   focus states keep working because nothing is clipped or redrawn. Browsers
+   without corner-shape (Safari, Firefox) show the normal rounded corners.
+   Fully round shapes (avatars, pills' dots) are left as circles. */
+*:not(.rounded-full),
+*:not(.rounded-full)::before,
+*:not(.rounded-full)::after {
+	corner-shape: squircle;
+}

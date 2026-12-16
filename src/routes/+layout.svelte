@@ -7,7 +7,6 @@
 	import ToastNotificationComponent from '$lib/components/common/toastNotificationComponent.svelte';
 	import { toastNotificationStore, hideToast, currentBusinessData, currentBusinessId, signedInUser } from '$lib/stores/globalStore';
 	import { setUserRole } from '$lib/services/permissionsService';
-	import { autoSmoothCorners } from '$lib/proto/autoSmoothCorners.js';
 
 	let { data, children } = $props();
 
@@ -28,8 +27,6 @@
 		noNav={$toastNotificationStore.noNav}
 	/>
 {/if}
-
-<svelte:body use:autoSmoothCorners />
 
 <div class="flex h-screen w-full flex-col bg-[#F9FAFB]">
 	<div class="flex min-h-0 flex-1 overflow-hidden">
