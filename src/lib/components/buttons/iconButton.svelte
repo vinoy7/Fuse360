@@ -34,7 +34,8 @@
 		isHovered = true;
 		if (!buttonEl) return;
 		const rect = buttonEl.getBoundingClientRect();
-		tooltipTop = rect.bottom + 6;
+		// PROTO: no room below (drawer footer) -> show the tooltip above the button.
+		tooltipTop = rect.bottom + 48 > window.innerHeight ? rect.top - 43 : rect.bottom + 6;
 		tooltipLeft = rect.left - 12;
 	}
 

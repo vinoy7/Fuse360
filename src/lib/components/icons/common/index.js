@@ -9,6 +9,7 @@ import ToastInfoIcon from './toastInfoIcon.svelte';
 import SearchIcon from './searchIcon.svelte';
 import HelpIcon from './helpIcon.svelte';
 import PrintIcon from './printIcon.svelte';
+import PrintReceiptIcon from '../payments/printReceiptIcon.svelte';
 import EmailContactIcon from './emailContactIcon.svelte';
 import CallContactIcon from './callContactIcon.svelte';
 import DeleteReturnIcon from './deleteReturnIcon.svelte';
@@ -48,6 +49,7 @@ export const COMMON_ICONS = {
 	search: SearchIcon,
 	help: HelpIcon,
 	print: PrintIcon,
+	printReceipt: PrintReceiptIcon,
 	emailContact: EmailContactIcon,
 	callContact: CallContactIcon,
 	deleteReturn: DeleteReturnIcon,

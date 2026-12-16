@@ -17,6 +17,7 @@
     import { userPermissions } from '$lib/services/permissionsService';
     import { isWithinReversalWindow } from '$lib/utils/paymentReversal';
 	import PaymentReversedBanner from './PaymentReversedBanner.svelte';
+    import IconButton from '$lib/components/buttons/iconButton.svelte';
 
     let {
         paymentDetails = $bindable(),
@@ -512,6 +513,15 @@
         </div>
     {:else if !isReturned && !isChequeCleared && paymentType !== 'Cash Sales' && activeRecord?.paymentMode?.toLowerCase() === 'cheque'}
         <div class="bg-white shadow-[0_-4px_6px_0_rgba(0,0,0,0.03)] flex items-center justify-end gap-3 p-4 self-stretch shrink-0 z-20">
+            {#if canPrintReceipt}
+                <IconButton
+                    icon="printReceipt"
+                    ariaLabel="Print Receipt"
+                    tooltipText="Print Receipt"
+                    loading={isPrintingReceipt}
+                    onclick={() => onPrintReceipt?.(activeRecord)}
+                />
+            {/if}
             <PrimaryButton
                 handleButtonClick={handleMarkAsReturnedClick}
                 buttonType="secondary"
