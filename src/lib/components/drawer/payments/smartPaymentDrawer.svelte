@@ -514,13 +514,17 @@
     {:else if !isReturned && !isChequeCleared && paymentType !== 'Cash Sales' && activeRecord?.paymentMode?.toLowerCase() === 'cheque'}
         <div class="bg-white shadow-[0_-4px_6px_0_rgba(0,0,0,0.03)] flex items-center justify-end gap-3 p-4 self-stretch shrink-0 z-20">
             {#if canPrintReceipt}
-                <IconButton
-                    icon="printReceipt"
-                    ariaLabel="Print Receipt"
-                    tooltipText="Print Receipt"
-                    loading={isPrintingReceipt}
-                    onclick={() => onPrintReceipt?.(activeRecord)}
-                />
+                <!-- mr-auto: far left, away from the other actions. -->
+                <div class="mr-auto flex">
+                    <IconButton
+                        icon="printReceipt"
+                        ariaLabel="Print Receipt"
+                        tooltipText="Print Receipt"
+                        tooltipCentered
+                        loading={isPrintingReceipt}
+                        onclick={() => onPrintReceipt?.(activeRecord)}
+                    />
+                </div>
             {/if}
             <PrimaryButton
                 handleButtonClick={handleMarkAsReturnedClick}
@@ -540,7 +544,20 @@
         </div>
     {:else if canReverse || canPrintReceipt}
         <div class="bg-white shadow-[0_-4px_6px_0_rgba(0,0,0,0.03)] flex items-center justify-end gap-3 p-4 self-stretch shrink-0 z-20">
-            {#if canPrintReceipt}
+            {#if canPrintReceipt && canReverse}
+                <!-- Beside another action it is the icon button; alone, the text button. -->
+                <!-- mr-auto: far left, away from the other actions. -->
+                <div class="mr-auto flex">
+                    <IconButton
+                        icon="printReceipt"
+                        ariaLabel="Print Receipt"
+                        tooltipText="Print Receipt"
+                        tooltipCentered
+                        loading={isPrintingReceipt}
+                        onclick={() => onPrintReceipt?.(activeRecord)}
+                    />
+                </div>
+            {:else if canPrintReceipt}
                 <PrimaryButton
                     handleButtonClick={() => onPrintReceipt?.(activeRecord)}
                     buttonType="secondary"

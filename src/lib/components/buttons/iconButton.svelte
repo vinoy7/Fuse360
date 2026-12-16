@@ -20,7 +20,9 @@
 		hoverBgColor = '#F3F0FF',
 		showTooltip = true,
 		tooltipText = 'Filters',
-		translateX = '0'
+		translateX = '0',
+		// PROTO: centres the tooltip on the button instead of the default left offset.
+		tooltipCentered = false
 	} = $props();
 
 	let isHovered = $state(false);
@@ -36,7 +38,7 @@
 		const rect = buttonEl.getBoundingClientRect();
 		// PROTO: no room below (drawer footer) -> show the tooltip above the button.
 		tooltipTop = rect.bottom + 48 > window.innerHeight ? rect.top - 43 : rect.bottom + 6;
-		tooltipLeft = rect.left - 12;
+		tooltipLeft = tooltipCentered ? rect.left + rect.width / 2 : rect.left - 12;
 	}
 
 	// Portals the tooltip to <body> so it renders in a fixed, top-level stacking
@@ -96,7 +98,7 @@
 </div>
 
 {#if showTooltip && isHovered && !isInactive}
-	<div use:portal class="fixed z-9999 whitespace-nowrap" style="top: {tooltipTop}px; left: {tooltipLeft}px;">
+	<div use:portal class="fixed z-9999 whitespace-nowrap" style="top: {tooltipTop}px; left: {tooltipLeft}px; {tooltipCentered ? 'transform: translateX(-50%);' : ''}">
 		<TooltipComponent textContent={tooltipText} {translateX} />
 	</div>
 {/if}
