@@ -92,9 +92,9 @@
 
     let columns = $derived([
         { key: 'chequeDate', label: 'Cheque Date', width: isPendingTab ? '13.7%' : '15.7%', sortOptions: sortConfigs.date },
-        // No width: Cheque Number takes the space the other columns leave.
+        // No width on Cheque Number and Vendor: they share the remaining space equally.
         { key: 'chequeNumber', label: 'Cheque Number', sortOptions: sortConfigs.number },
-        { key: 'vendor', label: 'Vendor', width: isPendingTab ? '19%' : '26%', sortOptions: sortConfigs.text },
+        { key: 'vendor', label: 'Vendor', sortOptions: sortConfigs.text },
         { key: 'amount', label: 'Amount (SR) ', width: isPendingTab ? '13%' : '17%', sortOptions: sortConfigs.amount },
         ...(isPendingTab ? [{ key: 'actions', label: 'Actions', width: '184px', sortable: false }] : [])
     ]);
