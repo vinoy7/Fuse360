@@ -1,0 +1,62 @@
+/* @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap'); */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz@0,9..40;1,9..40&display=swap");
+
+@import 'tailwindcss';
+@source './routes/demo';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+}
+
+body {
+  font-family: "DM Sans";
+}
+
+@utility hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The one backdrop behind every modal, drawer and PIN/OTP screen. Use this
+   instead of combining a bg-black/xx with a backdrop-blur-xx by hand. */
+@utility modal-overlay {
+  background-color: rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(12px);
+}
+
+
+:root {
+	--Font-Primary: #262626;
+	--Font-Secondary: #8C8D8F;
+	--Interactive-Default :#623CEA;
+	--Interactive-Hover-Dark : #4E30BB;
+	--Interactive-Hover-Light: #F3F0FF;
+	--Interactive-Disabled: #D7CCFF;
+	--Interactive-Loader-Btn---BG: #C0AEFF;
+
+	--Alerts-Neutral-Neutral-BG:#FAFAFF;
+	--Alerts-Neutral-Neutral-BG-2:#E5E7FF;
+	--Alerts-Error-Error-BG : #FFF8F7;
+	--Alerts-Error-Error-BG-2: #FEE2E0;
+
+	--Grey-600 : #262626;
+	--Grey-500 : #939596;
+	--Grey-400 : #A4A4A6;
+	--Grey-300 : #CACACC;
+	--Grey-200 : #D4D4D6;
+	--Grey-100 : #E3E3E5; 
+	--Grey-75 : #EDEDED;
+	--Grey-50 : #F4F4F5;
+	--Grey-25 : #F9FAFB;
+	--Grey-10 : #FAFAFA;
+	--Grey-White: #FFF;
+	
+  }
