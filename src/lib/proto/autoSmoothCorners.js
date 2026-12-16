@@ -15,6 +15,7 @@ const CORNERS = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'];
 
 /** element -> { action, key } */
 const live = new Map();
+let rescanTimer;
 
 function cornerRadii(el, style) {
 	const limit = Math.min(el.offsetWidth, el.offsetHeight) / 2;
@@ -65,8 +66,19 @@ function ancestorsWithPopups(entries) {
 }
 
 function release(el) {
-	live.get(el)?.action?.destroy?.();
+	const tracked = live.get(el);
+	tracked?.action?.destroy?.();
+	if (tracked?.shadowHidden) el.style.boxShadow = '';
 	live.delete(el);
+}
+
+// Tailwind's `ring-0` leaves a box-shadow with no size at all. Lisse would still
+// draw it as a filled shape, which some browsers show as a black block.
+function hasEmptyShadow(style) {
+	if (style.boxShadow === 'none') return false;
+	return style.boxShadow
+		.split(/,(?![^(]*\))/)
+		.every((layer) => /rgba\([^)]*,\s*0\)|transparent/.test(layer) || (layer.replace(/rgba?\([^)]*\)/, '').match(/-?[\d.]+px/g) ?? []).every((n) => parseFloat(n) === 0));
 }
 
 function apply(el, style, blocked) {
@@ -80,6 +92,9 @@ function apply(el, style, blocked) {
 	if (tracked?.key === key) return;
 	if (tracked) release(el);
 
+	const shadowHidden = hasEmptyShadow(style);
+	if (shadowHidden) el.style.boxShadow = 'none';
+
 	const corner = (radius) => ({ radius, smoothing: SMOOTHING, preserveSmoothing: false });
 	const action = smoothCorners(el, {
 		corners: {
@@ -89,7 +104,7 @@ function apply(el, style, blocked) {
 			bottomLeft: corner(radii[3])
 		}
 	});
-	live.set(el, { action, key });
+	live.set(el, { action, key, shadowHidden });
 }
 
 function scan(root) {
@@ -99,7 +114,18 @@ function scan(root) {
 		.filter((el) => !(el instanceof SVGElement))
 		.map((el) => [el, getComputedStyle(el)]);
 	const blocked = ancestorsWithPopups(entries);
-	for (const [el, style] of entries) apply(el, style, blocked.has(el));
+	// An element that is mid-animation (the sliding tab highlight) is left alone:
+	// Lisse's overlay does not follow it and shows up as a black block. It gets
+	// its smooth corners on the rescan after the animation ends.
+	let animating = false;
+	for (const [el, style] of entries) {
+		// Colour fades on hover are CSS transitions and don't move anything.
+		const moving = el.getAnimations().some((a) => !(a instanceof CSSTransition));
+		animating ||= moving;
+		apply(el, style, blocked.has(el) || moving);
+	}
+	clearTimeout(rescanTimer);
+	if (animating) rescanTimer = setTimeout(() => scan(root), 250);
 }
 
 /** Re-reads an element's border/shadow after a state change (focus, error). */
@@ -136,7 +162,12 @@ export function autoSmoothCorners(root) {
 	});
 	observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
 
-	const onFocusChange = (e) => requestAnimationFrame(() => refresh(e.target));
+	// Twice: straight away, and again once the 200ms colour fade has finished, so
+	// the border is not captured half-way between its focused and default colour.
+	const onFocusChange = (e) => {
+		requestAnimationFrame(() => refresh(e.target));
+		setTimeout(() => refresh(e.target), 260);
+	};
 	root.addEventListener('focusin', onFocusChange);
 	root.addEventListener('focusout', onFocusChange);
 	window.addEventListener('resize', schedule);

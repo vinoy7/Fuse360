@@ -138,7 +138,7 @@
 
 <div class="flex h-screen w-full flex-col bg-[#F9FAFB]">
 	<NavbarComponent />
-	<NavigationBar title="Cheques" closeButton={false} backButton={false} />
+	<NavigationBar title="Cheque Management" closeButton={false} backButton={false} />
 
 	<div class="mx-auto flex min-h-0 w-full flex-1 flex-col px-5 pb-4 pt-5">
 		<div
