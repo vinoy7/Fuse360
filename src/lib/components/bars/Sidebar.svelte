@@ -3,6 +3,7 @@
     import { browser } from '$app/environment';
     import { page } from '$app/stores';
     import { goto, invalidateAll } from '$app/navigation';
+    import { base } from '$app/paths';
     import { AppRoutes } from '$lib/utils/AppRoutes';
     import { isDev } from '$lib/config/environment';
     import { showToast } from '$lib/stores/globalStore';
@@ -205,7 +206,7 @@
 
 <div class="relative flex h-full w-[250px] flex-col pl-4">
 	<!-- Logo Section -->
-	<a href="/" aria-label="home">
+	<a href="{base}/" aria-label="home">
 		<div class="py-4">
 			<div class="p-1">
 				<SidebarLogoIcon width={107} height={24} />

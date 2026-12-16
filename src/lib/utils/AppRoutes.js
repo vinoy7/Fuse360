@@ -1,28 +1,30 @@
+import { base } from '$app/paths';
+
 export const AppRoutes = {
   HOME: {
-    baseUrl: () => "/"
+    baseUrl: () => base + "/"
   },
   DASHBOARD:{
-    baseUrl: () => "/dashboard",
+    baseUrl: () => base + "/dashboard",
   },
   WAREHOUSE: {
-    baseUrl: () => "/warehouse",
-    add: () => "/warehouse/add",
+    baseUrl: () => base + "/warehouse",
+    add: () => base + "/warehouse/add",
   },
   MANUALORDERS: {
-    baseUrl: () => "/manualOrders",
+    baseUrl: () => base + "/manualOrders",
   },
   PAYMENTS: {
-    baseUrl: () => "/payments",
+    baseUrl: () => base + "/payments",
   },
   REPORTS: {
-    baseUrl: () => "/reports",
+    baseUrl: () => base + "/reports",
   },
   DELIVERY : {
-    baseUrl: () => "/delivery",
+    baseUrl: () => base + "/delivery",
   },
   INTERNALVENDORS : {
-    baseUrl: () => "/internalVendors",
-    transactions: () => "/internalVendors/transaction",
+    baseUrl: () => base + "/internalVendors",
+    transactions: () => base + "/internalVendors/transaction",
   },
 };

@@ -1,4 +1,5 @@
 <script>
 	import { goto } from '$app/navigation';
-	goto('/payments', { replaceState: true });
+	import { base } from '$app/paths';
+	goto(`${base}/payments`, { replaceState: true });
 </script>

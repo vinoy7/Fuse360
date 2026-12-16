@@ -14,6 +14,7 @@
 	import { buildPaymentFilterSections, applyPaymentFilters } from './paymentFilters.js';
 	import { buildFilterPills } from '$lib/utils/filterPills.js';
 	import { matchesAnySearch } from '$lib/utils/searchUtils.js';
+	import { base } from '$app/paths';
 
 	const tabs = ['Delivery', 'Cash Sales'];
 	const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -142,7 +143,7 @@
 
 	// Cheque management lives on its own standalone page, opened in a new tab.
 	function openCheques() {
-		window.open('/cheques', '_blank', 'noopener');
+		window.open(`${base}/cheques`, '_blank', 'noopener');
 	}
 
 	let currentTabData = $derived(activeTab === 'Delivery' ? deliveryPayments : cashSalesPayments);
