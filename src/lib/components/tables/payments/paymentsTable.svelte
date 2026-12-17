@@ -114,6 +114,7 @@
         try {
             await markPaymentAsReturned(payment.id, reason);
             payment.status = 'Returned';
+            payment.chequeStatus = 'Returned';
             payment.returnReason = reason;
             tableData = [...tableData];
             selectedPayment = payment;

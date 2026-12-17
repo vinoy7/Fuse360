@@ -410,19 +410,19 @@
                         />
                     {/if}
 
-                    {#if activeRecord?.paymentMode?.toLowerCase() === 'cheque' && activeRecord?.chequeStatus}
-                        <DetailRow label="Cheque Status" status={activeRecord.chequeStatus} />
-                        {#if isChequeCleared}
-                            <DetailRow label="Bank Reference Number" value={activeRecord?.bankReference} />
-                        {/if}
-                    {/if}
-
                     {#if activeRecord?.paymentMode?.toLowerCase() === 'credit adjustment'}
                         <DetailRow label="Remarks" value={activeRecord?.remarks} />
                     {/if}
 
                     {#if ['cheque', 'bank transfer'].includes(activeRecord?.paymentMode?.toLowerCase())}
                         <DetailRow label="Reference Number" value={activeRecord?.referenceNumber} />
+                    {/if}
+
+                    {#if activeRecord?.paymentMode?.toLowerCase() === 'cheque' && activeRecord?.chequeStatus}
+                        <DetailRow label="Cheque Status" status={activeRecord.chequeStatus} />
+                        {#if isChequeCleared}
+                            <DetailRow label="Bank Reference Number" value={activeRecord?.bankReference} />
+                        {/if}
                     {/if}
 
                     <DetailRow divider />
