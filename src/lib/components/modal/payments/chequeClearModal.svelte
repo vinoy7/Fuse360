@@ -60,7 +60,7 @@
             </h2>
 
             <p class="mb-4 text-center tracking-[-0.32px] text-[#939596]">
-                Once this payment is marked as cleared, the amount will be deducted from the vendor’s Total Due.
+                Enter the reference number from the bank statement to confirm this cheque has been cleared.
             </p>
 
             <div class="mb-2 w-full">
