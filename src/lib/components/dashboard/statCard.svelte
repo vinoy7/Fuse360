@@ -4,11 +4,13 @@
 	import MoneyValue from './moneyValue.svelte';
 
 	// info: what the figure means, shown on hovering the info icon. No info, no icon.
+	// countLabel: PROTO, optional text ahead of the amount ("3 cheques"), split from it by a dot.
 	// padding: the card's own padding classes, for a card whose spacing differs.
 	let {
 		icon: Icon,
 		title,
 		amount = 0,
+		countLabel = '',
 		info = '',
 		padding = 'px-4 py-[18px]',
 		class: className = ''
@@ -30,7 +32,14 @@
 	</div>
 
 	<!-- Value lines up with the title text, past the 20px icon and 12px gap -->
-	<div class="pl-8">
+	<div class="flex items-center gap-3 pl-8">
+		{#if countLabel}
+			<span class="text-2xl font-medium whitespace-nowrap text-(--Font-Primary,#262626)"
+				>{countLabel}</span
+			>
+			<!-- 8px dot in Grey-200 -->
+			<span class="size-2 shrink-0 rounded-full bg-(--Grey-200,#D4D4D6)"></span>
+		{/if}
 		<MoneyValue {amount} animate />
 	</div>
 </div>

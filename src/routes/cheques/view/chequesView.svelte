@@ -151,7 +151,8 @@
 				{#each statCards as card (card.status)}
 					<StatCard
 						icon={card.icon}
-						title="{card.status} ({card.count} {card.count === 1 ? 'cheque' : 'cheques'})"
+						title={card.status}
+						countLabel="{card.count} {card.count === 1 ? 'cheque' : 'cheques'}"
 						amount={card.amount}
 					/>
 				{/each}
