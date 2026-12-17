@@ -94,7 +94,7 @@
 
 <div
 	in:scale={{ duration: 300, start: 1 }}
-	class="fixed inset-0 z-40 flex items-start justify-center pt-[100px]"
+	class="fixed inset-0 z-40 flex items-start justify-center pt-[120px]"
 >
 	<div
 		class="flex h-auto w-full max-w-[432px] flex-col gap-6 rounded-xl bg-white p-6 shadow-[0px_0px_6px_0px_#0000000A,0px_1px_3px_0px_#00000005]"

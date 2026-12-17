@@ -7,7 +7,7 @@
     import DetailsSection from './detailsSection.svelte';
     import DetailRow from './detailRow.svelte';
 
-    let { chequeDetails, onClose, onMarkAsCleared, onMarkAsReturned } = $props();
+    let { chequeDetails, onClose, onMarkAsCleared, onMarkAsReturned, onPrintReceipt, isPrintingReceipt = false } = $props();
 
     let vendorLogo = $derived(getVendorLogo(chequeDetails?.vendor || ''));
     let amountFormatted = $derived(formatAndSplitMonetaryValue(chequeDetails?.amount || 0));
@@ -80,6 +80,21 @@
                 handleButtonClick={() => onMarkAsCleared?.(chequeDetails)}
                 buttonTitle="Mark as Cleared"
                 buttonWidth="143px"
+                buttonPaddingY="10px"
+                buttonPaddingX="16px"
+                buttonHeight="40px"
+            />
+        </div>
+    {:else if chequeDetails?.status === 'Cleared' && onPrintReceipt}
+        <!-- Only action in the footer, so the text button (same as smartPaymentDrawer). -->
+        <div class="bg-white shadow-[0_-4px_6px_0_rgba(0,0,0,0.03)] flex items-center justify-end gap-3 p-4 self-stretch shrink-0 z-20">
+            <PrimaryButton
+                handleButtonClick={() => onPrintReceipt?.(chequeDetails)}
+                buttonType="secondary"
+                buttonTitle="Print Receipt"
+                buttonActionDisabled={isPrintingReceipt}
+                showSpinner={isPrintingReceipt}
+                buttonWidth="140px"
                 buttonPaddingY="10px"
                 buttonPaddingX="16px"
                 buttonHeight="40px"

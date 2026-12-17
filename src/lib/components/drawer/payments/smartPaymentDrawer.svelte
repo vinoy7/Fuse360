@@ -533,6 +533,7 @@
                 buttonWidth="143px"
                 buttonPaddingY="10px"
                 buttonPaddingX="16px"
+                buttonHeight="40px"
             />
             <PrimaryButton
                 handleButtonClick={() => (showClearModal = true)}

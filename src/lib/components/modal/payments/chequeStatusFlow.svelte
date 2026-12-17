@@ -50,8 +50,8 @@
     }
 
     function handleReasonProvided(reason) {
+        // Reason modal stays open underneath, as in smartPaymentDrawer.
         pendingReturnReason = reason;
-        showReasonModal = false;
         showConfirmModal = true;
     }
 
@@ -62,6 +62,7 @@
 
     function handlePinBack() {
         showPinScreen = false;
+        showReasonModal = false;
         pendingReturnReason = '';
     }
 
@@ -70,6 +71,7 @@
         isProcessingReturn = true;
         try {
             await markChequeAsReturned(cheque.id, pendingReturnReason);
+            showReasonModal = false;
             showToast('Cheque marked as returned', 'success', true);
             await onChanged?.(cheque.id, 'Returned');
         } catch (error) {
