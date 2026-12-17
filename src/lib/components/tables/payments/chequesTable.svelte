@@ -6,6 +6,7 @@
     import PrimaryButton from '$lib/components/buttons/primaryButton.svelte';
     import SmartChequeDrawer from '$lib/components/drawer/payments/smartChequeDrawer.svelte';
     import ChequeStatusFlow from '$lib/components/modal/payments/chequeStatusFlow.svelte';
+    import PaymentReceipt from '$lib/components/receipts/payment/paymentReceipt.svelte';
     import NoFilterResultsIcon from '$lib/components/icons/common/noFilterResultsIcon.svelte';
     import { formatAndSplitMonetaryValue, getVendorLogo } from '$lib/utils/GlobalUtilityFunction';
     import { fade, fly } from 'svelte/transition';
@@ -25,6 +26,27 @@
     let isDrawerOpen = $state(false);
     let selectedCheque = $state(null);
     let statusFlow = $state();
+    let receiptPaymentDetails = $state(null);
+
+    // Same receipt as the Payments table prints for this cheque's payment.
+    function handlePrintReceipt(cheque) {
+        if (receiptPaymentDetails) return;
+        const receivedAt = new Date(`${cheque.receivedDate}T${cheque.receivedTime.padStart(5, '0')}:00`);
+        receiptPaymentDetails = {
+            id: cheque.id,
+            vendor: cheque.vendor,
+            paymentNumber: cheque.paymentNumber,
+            invoiceNumbers: [],
+            date: cheque.receivedDateLabel,
+            dateTime: `${cheque.receivedDateLabel}, ${receivedAt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`,
+            amount: cheque.amount,
+            paymentCollector: cheque.createdBy,
+            chequeBank: cheque.chequeBank,
+            chequeDate: cheque.chequeDate,
+            paymentMethod: 'Cheque',
+            referenceNumber: cheque.chequeNumber
+        };
+    }
 
     let isPendingTab = $derived(status === 'Pending Deposit');
 
@@ -215,8 +237,17 @@
             onClose={() => isDrawerOpen = false}
             onMarkAsCleared={(cheque) => statusFlow.startClear(cheque)}
             onMarkAsReturned={(cheque) => statusFlow.startReturn(cheque)}
+            onPrintReceipt={handlePrintReceipt}
+            isPrintingReceipt={!!receiptPaymentDetails}
         />
     </div>
 {/if}
 
 <ChequeStatusFlow bind:this={statusFlow} onChanged={handleChanged} />
+
+{#if receiptPaymentDetails}
+    <PaymentReceipt
+        paymentDetails={receiptPaymentDetails}
+        onDownloadComplete={() => (receiptPaymentDetails = null)}
+    />
+{/if}
