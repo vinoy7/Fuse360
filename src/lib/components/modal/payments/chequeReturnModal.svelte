@@ -28,7 +28,8 @@
         'Cheque returned to issuer',
         'Incorrect information in Cheque',
         'Damaged Cheque',
-        'Cheque misplaced'
+        'Cheque misplaced',
+        'Refer to Drawer'
     ];
 
     // The CTA only looks disabled, so a click with no reason lands here and
