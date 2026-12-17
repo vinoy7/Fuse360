@@ -11,7 +11,7 @@
 	import FilterPillGroup from '$lib/components/pill/filterPillGroup.svelte';
 	import StatCard from '$lib/components/dashboard/statCard.svelte';
 	import TotalDueIcon from '$lib/components/icons/dashboard/totalDueIcon.svelte';
-	import TotalReceivedIcon from '$lib/components/icons/dashboard/totalReceivedIcon.svelte';
+	import ChequeClearedStatIcon from '$lib/components/icons/payments/chequeClearedStatIcon.svelte';
 	import ChequeReturnStatIcon from '$lib/components/icons/payments/chequeReturnStatIcon.svelte';
 	import ChequesTable from '$lib/components/tables/payments/chequesTable.svelte';
 	import ChequeExportDrawer from '$lib/components/drawer/chequeExportDrawer.svelte';
@@ -51,7 +51,7 @@
 	let statCards = $derived(
 		[
 			{ status: 'Pending Deposit', icon: TotalDueIcon },
-			{ status: 'Cleared', icon: TotalReceivedIcon },
+			{ status: 'Cleared', icon: ChequeClearedStatIcon },
 			{ status: 'Returned', icon: ChequeReturnStatIcon }
 		].map((card) => {
 			const list = cheques.filter((c) => c.status === card.status);
