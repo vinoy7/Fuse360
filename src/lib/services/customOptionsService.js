@@ -107,7 +107,13 @@ export function sortWarehouseOptions(options) {
 }
 
 
+// PROTO MOCK: sales points for the Record Payment dropdown.
+const MOCK_SALES_POINTS = ['Beau Vallon Outlet', 'Praslin Depot', 'Providence Warehouse', 'Victoria Main Store'].map(
+  (label, i) => ({ id: `mock-sales-point-${i + 1}`, label })
+);
+
 export async function fetchActiveCustomOptions(optionType) {
+  if (optionType === DROPDOWN_OPTION_TYPES.SALES_POINT) return MOCK_SALES_POINTS;
   if (!cachedBusinessId) return [];
 
   return withCache(

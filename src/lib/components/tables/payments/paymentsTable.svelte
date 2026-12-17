@@ -15,6 +15,7 @@
     import LoadingSpinnerIcon from '$lib/components/icons/payments/loadingSpinnerIcon.svelte';
     import NoFilterResultsIcon from '$lib/components/icons/common/noFilterResultsIcon.svelte';
     import { matchesSearch } from '$lib/utils/searchUtils.js';
+    import { TODAY, CURRENT_USER } from '$lib/mock/chequeData';
 
     let {
         onRowClick,
@@ -115,6 +116,9 @@
             await markPaymentAsReturned(payment.id, reason);
             payment.chequeStatus = 'Returned';
             payment.returnReason = reason;
+            // PROTO: same values the mock service stores
+            payment.returnedOn = TODAY;
+            payment.returnedBy = CURRENT_USER;
             tableData = [...tableData];
             selectedPayment = payment;
         } catch (error) {
@@ -131,6 +135,9 @@
         await markChequeAsCleared(payment.id, bankReference);
         payment.chequeStatus = 'Cleared';
         payment.bankReference = bankReference;
+        // PROTO: same values the mock service stores
+        payment.clearedOn = TODAY;
+        payment.clearedBy = CURRENT_USER;
         tableData = [...tableData];
         selectedPayment = payment;
     }

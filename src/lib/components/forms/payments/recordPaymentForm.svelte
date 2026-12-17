@@ -56,6 +56,7 @@
         PAYMENT_REQUIRED: 'Select Payment Method',
         BANK_REQUIRED: 'Select the bank on your Cheque',
         CHEQUE_DATE_REQUIRED: 'Select the date written on the Cheque',
+        CHEQUE_NUMBER_REQUIRED: 'Enter the Cheque Number',
         REMARKS_MIN_CHARS: `Remarks must be at least ${CONFIG.REMARKS.MIN_CHARS} characters long`,
         REMARKS_MAX_CHARS: `Remarks cannot exceed ${CONFIG.REMARKS.MAX_CHARS} characters`
     };
@@ -318,7 +319,7 @@
             isAmountValid && selectedVendor !== '' && (!needsSalesPoint || salesPointId !== '') && paymentMethod !== '';
 
         if (paymentMethod === 'cheque') {
-            if (!bankId || !chequeDate) {
+            if (!bankId || !chequeDate || !referenceNumber.trim()) {
                 isFormValid = false;
             }
         }
@@ -433,6 +434,8 @@
     function handlePaymentMethodChange() {
         if (paymentMethod) {
             errors.paymentMethod = '';
+            // A "cheque number required" error doesn't apply to another method.
+            errors.referenceNumber = '';
             if (paymentMethod === 'cash') {
                 referenceNumber = '';
             } else {
@@ -588,6 +591,14 @@
                     isSuccess = false;
                 } else {
                     errors.chequeDate = '';
+                }
+
+                // PROTO: the cheque number is mandatory.
+                if (!referenceNumber.trim()) {
+                    errors.referenceNumber = MESSAGES.CHEQUE_NUMBER_REQUIRED;
+                    isSuccess = false;
+                } else {
+                    errors.referenceNumber = '';
                 }
             }
         }
@@ -939,10 +950,10 @@
                     <div>
                         <InputField
                             id="referenceNumberInput"
-                            label="Reference Number"
-                            placeholder="Enter reference number"
-                            isMandatory={false}
+                            label="Cheque Number"
+                            placeholder="Enter cheque number"
                             bind:value={referenceNumber}
+                            error={errors.referenceNumber}
                             oninput={handleRefInput}
                             onkeydown={(e) => handleEnterKey(e, amountFieldId)}
                         />

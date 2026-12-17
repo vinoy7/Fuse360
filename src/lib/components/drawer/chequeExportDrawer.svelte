@@ -101,15 +101,6 @@
 				</h2>
 				<div class="flex items-center justify-end gap-3">
 					<PrimaryButton
-						buttonTitle="Cancel"
-						handleButtonClick={onClose}
-						buttonType="secondary"
-						buttonWidth="100px"
-						buttonHeight="40px"
-						buttonPaddingY="10px"
-						buttonPaddingX="16px"
-					/>
-					<PrimaryButton
 						buttonTitle="Export"
 						buttonWidth="100px"
 						handleButtonClick={exportReport}

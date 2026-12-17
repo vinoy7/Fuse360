@@ -1,6 +1,6 @@
 // PROTO MOCK service for cheque management. Same shape a real
 // `/api/cheque/*`-backed service would return; data lives in localStorage.
-import { readCheques, writeCheques, TODAY } from '$lib/mock/chequeData';
+import { readCheques, writeCheques, TODAY, CURRENT_USER } from '$lib/mock/chequeData';
 import { BANKS_NAME_CONSTANTS } from '$lib/utils/constants/CommonConstants';
 
 export const CHEQUE_STATUSES = ['Pending Deposit', 'Cleared', 'Returned'];
@@ -33,7 +33,7 @@ export async function markChequeAsCleared(chequeId, bankReference) {
 	const list = readCheques();
 	const cheque = list.find((c) => c.id === chequeId);
 	if (!cheque) throw new Error('Cheque not found');
-	Object.assign(cheque, { status: 'Cleared', bankReference, clearedOn: TODAY });
+	Object.assign(cheque, { status: 'Cleared', bankReference, clearedOn: TODAY, clearedBy: CURRENT_USER });
 	writeCheques(list);
 	return toRow(cheque);
 }
@@ -43,7 +43,7 @@ export async function markChequeAsReturned(chequeId, reason) {
 	const list = readCheques();
 	const cheque = list.find((c) => c.id === chequeId);
 	if (!cheque) throw new Error('Cheque not found');
-	Object.assign(cheque, { status: 'Returned', returnReason: reason, returnedOn: TODAY });
+	Object.assign(cheque, { status: 'Returned', returnReason: reason, returnedOn: TODAY, returnedBy: CURRENT_USER });
 	writeCheques(list);
 	return toRow(cheque);
 }

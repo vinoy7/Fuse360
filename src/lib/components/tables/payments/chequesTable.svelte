@@ -113,7 +113,7 @@
     };
 
     let columns = $derived([
-        { key: 'chequeDate', label: 'Cheque Date', width: isPendingTab ? '13.7%' : '15.7%', sortOptions: sortConfigs.date },
+        { key: 'chequeDate', label: 'Cheque Date', width: isPendingTab ? '14.43%' : '16.43%', sortOptions: sortConfigs.date },
         // No width on Cheque Number and Vendor: they share the remaining space equally.
         { key: 'chequeNumber', label: 'Cheque Number', sortOptions: sortConfigs.number },
         { key: 'vendor', label: 'Vendor', sortOptions: sortConfigs.text },

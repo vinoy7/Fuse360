@@ -68,6 +68,12 @@
     );
     // PROTO: a returned cheque keeps payment status Received; chequeStatus carries the return.
     let isReturned = $derived(activeRecord?.chequeStatus === 'Returned');
+
+    // PROTO: "Recorded On" with the full month name ("November 04, 2026, 9:15 AM").
+    const recordedOn = (record) =>
+        record?.recordedAt
+            ? `${new Date(record.recordedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: '2-digit' })}, ${new Date(record.recordedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`
+            : record?.dateTime || record?.date;
     // Cheques only: Pending Deposit until someone confirms it cleared or returned.
     let isChequeCleared = $derived(activeRecord?.chequeStatus === 'Cleared');
     let showClearModal = $state(false);
@@ -395,7 +401,7 @@
                         <DetailRow label="Invoice Number" value={invoiceNumbers.join(', ')} />
                     {/if}
 
-                    <DetailRow label="Recorded On" value={activeRecord?.dateTime || activeRecord?.date} />
+                    <DetailRow label="Recorded On" value={recordedOn(activeRecord)} />
 
                     <DetailRow divider />
 
@@ -416,24 +422,43 @@
                     {/if}
 
                     {#if ['cheque', 'bank transfer'].includes(activeRecord?.paymentMode?.toLowerCase())}
-                        <DetailRow label="Reference Number" value={activeRecord?.referenceNumber} />
+                        <DetailRow
+                            label={activeRecord?.paymentMode?.toLowerCase() === 'cheque' ? 'Cheque Number' : 'Reference Number'}
+                            value={activeRecord?.referenceNumber}
+                        />
                     {/if}
 
                     {#if activeRecord?.paymentMode?.toLowerCase() === 'cheque' && activeRecord?.chequeStatus}
+                        <DetailRow divider />
                         <DetailRow label="Cheque Status" status={activeRecord.chequeStatus} />
                         {#if isChequeCleared}
+                            <DetailRow
+                                label="Cleared On"
+                                value={activeRecord?.clearedOn
+                                    ? new Date(activeRecord.clearedOn + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: '2-digit' })
+                                    : null}
+                            />
                             <DetailRow label="Bank Reference Number" value={activeRecord?.bankReference} />
+                        {:else if isReturned}
+                            <DetailRow
+                                label="Returned On"
+                                value={activeRecord?.returnedOn
+                                    ? new Date(activeRecord.returnedOn + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: '2-digit' })
+                                    : null}
+                            />
+                            <DetailRow label="Reason for Return" value={activeRecord?.returnReason} />
                         {/if}
                     {/if}
 
                     <DetailRow divider />
-
-                    {#if isReturned}
-                        <DetailRow label="Reason for Return" value={activeRecord?.returnReason} />
-                    {/if}
                 {/if}
 
                 <DetailRow label="Created By" value={activeRecord?.createdBy} />
+                {#if isChequeCleared}
+                    <DetailRow label="Cleared By" value={activeRecord?.clearedBy} />
+                {:else if isReturned}
+                    <DetailRow label="Marked as Returned By" value={activeRecord?.returnedBy} />
+                {/if}
             </DetailsSection>
         </div>
 
@@ -461,7 +486,7 @@
                             <DetailRow label="Invoice Number" value={originalPayment.invoiceNumbers.join(', ')} />
                         {/if}
 
-                        <DetailRow label="Recorded On" value={originalPayment.dateTime || originalPayment.date} />
+                        <DetailRow label="Recorded On" value={recordedOn(originalPayment)} />
                         
                         <DetailRow divider />
 
@@ -472,7 +497,10 @@
                         {/if}
 
                         {#if ['cheque', 'bank transfer'].includes(originalPayment.paymentMode?.toLowerCase())}
-                            <DetailRow label="Reference Number" value={originalPayment.referenceNumber} />
+                            <DetailRow
+                                label={originalPayment.paymentMode?.toLowerCase() === 'cheque' ? 'Cheque Number' : 'Reference Number'}
+                                value={originalPayment.referenceNumber}
+                            />
                         {/if}
 
                         {#if originalPayment.paymentMode?.toLowerCase() === 'credit adjustment'}

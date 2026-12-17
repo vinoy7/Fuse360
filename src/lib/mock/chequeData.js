@@ -66,12 +66,26 @@ function seed() {
 	return out;
 }
 
+// The user the prototype is signed in as: whoever clears or returns a cheque here.
+export const CURRENT_USER = STAFF[0];
+
+// Seeded cheques (and data stored before these fields existed) get a staff
+// member as the one who cleared or returned them.
+function withSettledBy(list) {
+	list.forEach((c, i) => {
+		const staff = STAFF[(i + 1) % STAFF.length];
+		if (c.status === 'Cleared' && !c.clearedBy) c.clearedBy = staff;
+		if (c.status === 'Returned' && !c.returnedBy) c.returnedBy = staff;
+	});
+	return list;
+}
+
 export function readCheques() {
 	try {
 		const stored = JSON.parse(localStorage.getItem(KEY));
-		if (stored) return stored;
+		if (stored) return withSettledBy(stored);
 	} catch {}
-	const fresh = seed();
+	const fresh = withSettledBy(seed());
 	writeCheques(fresh);
 	return fresh;
 }

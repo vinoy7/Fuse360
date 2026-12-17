@@ -59,9 +59,11 @@
                 <DetailRow label="Cheque Date" value={longDate(chequeDetails?.chequeDate)} />
                 <DetailRow label="Cheque Number" value={chequeDetails?.chequeNumber} />
                 {#if chequeDetails?.status === 'Cleared'}
-                    <DetailRow label="Bank Reference Number" value={chequeDetails?.bankReference} />
+                    <DetailRow divider />
                     <DetailRow label="Cleared On" value={longDate(chequeDetails?.clearedOn)} />
+                    <DetailRow label="Bank Reference Number" value={chequeDetails?.bankReference} />
                 {:else if chequeDetails?.status === 'Returned'}
+                    <DetailRow divider />
                     <DetailRow label="Returned On" value={longDate(chequeDetails?.returnedOn)} />
                     <DetailRow label="Reason for Return" value={chequeDetails?.returnReason} />
                 {/if}
@@ -69,6 +71,11 @@
                 <DetailRow divider />
 
                 <DetailRow label="Created By" value={chequeDetails?.createdBy} />
+                {#if chequeDetails?.status === 'Cleared'}
+                    <DetailRow label="Cleared By" value={chequeDetails?.clearedBy} />
+                {:else if chequeDetails?.status === 'Returned'}
+                    <DetailRow label="Marked as Returned By" value={chequeDetails?.returnedBy} />
+                {/if}
             </DetailsSection>
         </div>
     </div>

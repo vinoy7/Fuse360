@@ -7,6 +7,7 @@
 	import RecordCashSalesPayment from '../recordPayment/recordCashSalesPayment.svelte';
 	import { currentBusinessData, showToast } from '$lib/stores/globalStore';
 	import { getPaymentsByType } from '$lib/services/paymentService';
+	import { onChequesChanged } from '$lib/mock/chequeData';
 	import SearchBar from '$lib/components/common/searchBar.svelte';
 	import IconButton from '$lib/components/buttons/iconButton.svelte';
 	import FiltersDrawer from '$lib/components/drawer/FiltersDrawer.svelte';
@@ -108,11 +109,14 @@
 		}
 	});
 
-	async function loadPayments() {
+	// PROTO: the Cheque Management tab cleared or returned a cheque.
+	$effect(() => onChequesChanged(() => loadPayments({ silent: true })));
+
+	async function loadPayments({ silent = false } = {}) {
 		if (!businessId) return;
 
 		try {
-			isLoading = true;
+			if (!silent) isLoading = true;
 			const payments = await getPaymentsByType(businessId, activeTab);
 
 			if (activeTab === 'Delivery') {
