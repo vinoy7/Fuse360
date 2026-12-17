@@ -12,6 +12,12 @@
     let vendorLogo = $derived(getVendorLogo(chequeDetails?.vendor || ''));
     let amountFormatted = $derived(formatAndSplitMonetaryValue(chequeDetails?.amount || 0));
     let isPending = $derived(chequeDetails?.status === 'Pending Deposit');
+
+    // Full month name in the drawer ("November 04, 2026"); the table keeps the short one.
+    const longDate = (iso) =>
+        iso
+            ? new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: '2-digit' })
+            : null;
 </script>
 
 <div class="flex flex-col h-full bg-[#F9FAFB] shadow-xl overflow-hidden rounded-2xl ">
@@ -41,25 +47,27 @@
 
         <div class="mt-6">
             <DetailsSection title="Details">
-                <DetailRow label="Status" status={chequeDetails?.status} />
-                <DetailRow label="Cheque Number" value={chequeDetails?.chequeNumber} />
-                <DetailRow label="Cheque Date" value={chequeDetails?.chequeDateLabel} />
-                <DetailRow label="Bank Name" value={chequeDetails?.chequeBank} />
+                <!-- Rows follow smartPaymentDrawer's order for a cheque payment.
+                     No Status row: the tab already says it. -->
+                <DetailRow label="Payment Number" value={chequeDetails?.paymentNumber} />
+                <DetailRow label="Recorded On" value={longDate(chequeDetails?.receivedDate)} />
 
                 <DetailRow divider />
 
+                <DetailRow label="Payment Mode" value="Cheque" />
+                <DetailRow label="Bank Name" value={chequeDetails?.chequeBank} />
+                <DetailRow label="Cheque Date" value={longDate(chequeDetails?.chequeDate)} />
+                <DetailRow label="Cheque Number" value={chequeDetails?.chequeNumber} />
                 {#if chequeDetails?.status === 'Cleared'}
-                    <DetailRow label="Cleared On" value={chequeDetails?.clearedOnLabel} />
                     <DetailRow label="Bank Reference Number" value={chequeDetails?.bankReference} />
-                    <DetailRow divider />
+                    <DetailRow label="Cleared On" value={longDate(chequeDetails?.clearedOn)} />
                 {:else if chequeDetails?.status === 'Returned'}
-                    <DetailRow label="Returned On" value={chequeDetails?.returnedOnLabel} />
+                    <DetailRow label="Returned On" value={longDate(chequeDetails?.returnedOn)} />
                     <DetailRow label="Reason for Return" value={chequeDetails?.returnReason} />
-                    <DetailRow divider />
                 {/if}
 
-                <DetailRow label="Payment Number" value={chequeDetails?.paymentNumber} />
-                <DetailRow label="Payment Received Date" value={chequeDetails?.receivedDateLabel} />
+                <DetailRow divider />
+
                 <DetailRow label="Created By" value={chequeDetails?.createdBy} />
             </DetailsSection>
         </div>

@@ -146,7 +146,13 @@
         {#if key === 'chequeDate'}
             <div class="flex flex-col items-start">
                 <span class="text-sm text-(--Font-Primary)">{item.chequeDateLabel}</span>
-                <span class="whitespace-nowrap text-sm text-(--Font-Secondary)">Received {item.receivedDateLabel}</span>
+                <span class="whitespace-nowrap text-sm text-(--Font-Secondary)"
+                    >{status === 'Cleared'
+                        ? `Cleared ${item.clearedOnLabel}`
+                        : status === 'Returned'
+                            ? `Returned ${item.returnedOnLabel}`
+                            : `Received ${item.receivedDateLabel}`}</span
+                >
             </div>
 
         {:else if key === 'chequeNumber'}
