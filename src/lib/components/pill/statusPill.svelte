@@ -62,7 +62,7 @@
         {label ?? displayLabels[status] ?? status}
     </span>
 {:else}
-    <span class="rounded-md px-2 py-1 text-sm font-medium {statusStyles[status] ?? 'bg-gray-100 text-gray-600'}">
+    <span class="whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium {statusStyles[status] ?? 'bg-gray-100 text-gray-600'}">
         {label ?? displayLabels[status] ?? status}
     </span>
 {/if}

@@ -113,7 +113,6 @@
         if (!payment) return;
         try {
             await markPaymentAsReturned(payment.id, reason);
-            payment.status = 'Returned';
             payment.chequeStatus = 'Returned';
             payment.returnReason = reason;
             tableData = [...tableData];
@@ -188,10 +187,10 @@
     
     const columns = [
         { key: 'date', label: 'Payment Date', width: '14.26%', sortOptions: sortConfigs.date, sortBy: 'sortDate' },
-        { key: 'vendor', label: 'Vendor', width: '28.70%', sortOptions: sortConfigs.text },
+        { key: 'vendor', label: 'Vendor', width: '23.51%', sortOptions: sortConfigs.text },
         { key: 'amount', sortBy: (row) => row.displayAmount ?? row.amount, label: 'Amount (SR) ', width: '17.11%', sortOptions: sortConfigs.amount },
         { key: 'paymentMode', label: 'Payment Mode', width: '17.11%', sortOptions: sortConfigs.text },
-        { key: 'status', label: 'Status', width: '11.41%', sortOptions: sortConfigs.text },
+        { key: 'status', sortBy: (row) => row.chequeStatus || row.status, label: 'Status', width: '16.60%', sortOptions: sortConfigs.text },
         { key: 'receipt', label: '', width: '5.70%', sortable: false  } 
     ];
 </script>
@@ -212,13 +211,13 @@
     emptyMaxWidth={filtersApplied && tableData.length === 0 ? "440px" : "343px"}
     emptySubtitle={computedEmptySubtitle}
     loadingSnippet={loadingRows}
-    rowClass={(item) => item.status === 'Returned' ? '!bg-[#F9FAFB] hover:!bg-[#F9FAFB]' : ''}
+    rowClass={(item) => item.chequeStatus === 'Returned' ? '!bg-[#F9FAFB] hover:!bg-[#F9FAFB]' : ''}
 >
     {#snippet cell(item, key)}
         {#if key === 'date'}
             <div class="flex flex-col items-start ">
-                <span class="text-sm {item.status === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Primary)'}">{item.date}</span>
-                <span class="text-sm {item.status === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Secondary)'}">
+                <span class="text-sm {item.chequeStatus === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Primary)'}">{item.date}</span>
+                <span class="text-sm {item.chequeStatus === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Secondary)'}">
                     {item.subText || item.time || ''}
                 </span>
             </div>
@@ -226,17 +225,17 @@
         {:else if key === 'vendor'}
             <div class="flex items-center gap-3">
                 <img
-                    src={item.status === 'Returned' ? '/greyedVendorLogo.svg' : getVendorLogo(item.vendor)}
+                    src={item.chequeStatus === 'Returned' ? '/greyedVendorLogo.svg' : getVendorLogo(item.vendor)}
                     alt={item.vendor}
                     class="h-10 w-10 shrink-0 rounded-full object-cover"
                 />
 
                  <div class="flex flex-col truncate">
-                    <span class=" truncate  text-sm {item.status === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Primary)'}">
+                    <span class=" truncate  text-sm {item.chequeStatus === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Primary)'}">
                         {@html highlightMatch(item.vendor, searchQuery)}
                     </span>
                     {#if item.vendor !== 'Cash Sale Vendor'}
-                        <span class="text-sm {item.status === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Secondary)'}">{item.vendorArea || '-'}</span>
+                        <span class="text-sm {item.chequeStatus === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Secondary)'}">{item.vendorArea || '-'}</span>
                     {/if}
                 </div>
             </div>
@@ -254,24 +253,24 @@
                     : ''}
             >
                 {#if isNegative}
-                    <span class="text-sm mr-1 {item.status === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Primary)'}">–</span>
+                    <span class="text-sm mr-1 {item.chequeStatus === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Primary)'}">–</span>
                 {/if}
-                <span class="text-sm {item.status === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Primary)'}">{magnitude.whole}</span>
-                <span class="text-[10px] {item.status === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Primary)'}">.{magnitude.decimal}</span>
+                <span class="text-sm {item.chequeStatus === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Primary)'}">{magnitude.whole}</span>
+                <span class="text-[10px] {item.chequeStatus === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Primary)'}">.{magnitude.decimal}</span>
             </div>
 
         {:else if key === 'paymentMode'}
             <div class="flex flex-col items-start">
-                <span class="text-sm {item.status === 'Returned' ? 'text-[#C1C1C3]' : item.status === 'Unpaid' ? 'text-(--Font-Secondary)' : 'text-(--Font-Primary)'}">{item.status === 'Unpaid' ? '-' : item.paymentMode}</span>
+                <span class="text-sm {item.chequeStatus === 'Returned' ? 'text-[#C1C1C3]' : item.status === 'Unpaid' ? 'text-(--Font-Secondary)' : 'text-(--Font-Primary)'}">{item.status === 'Unpaid' ? '-' : item.paymentMode}</span>
                 <!-- Nothing was recorded on an unpaid sale, so it gets no subtitle:
                      its method is the '-' placeholder and its reference number is
                      just the invoice number seeded at creation. -->
                 {#if item.status !== 'Unpaid' && item.paymentMode?.toLowerCase() === 'cheque'}
-                    <span class="text-sm {item.status === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Secondary)'}">
+                    <span class="text-sm {item.chequeStatus === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Secondary)'}">
                         {item.chequeDate ? new Date(item.chequeDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '-'}
                     </span>
                 {:else if item.status !== 'Unpaid' && item.referenceNumber && !METHODS_WITHOUT_REFERENCE_SUBTITLE.includes(item.paymentMode?.toLowerCase())}
-                    <span class="text-sm {item.status === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Secondary)'}" title={item.referenceNumber}>
+                    <span class="text-sm {item.chequeStatus === 'Returned' ? 'text-[#C1C1C3]' : 'text-(--Font-Secondary)'}" title={item.referenceNumber}>
                         {item.referenceNumber.length > 12
                             ? '...' + item.referenceNumber.slice(-12)
                             : item.referenceNumber}
@@ -284,7 +283,8 @@
                  status (a cash refund stays 'Refund'), so the badge beside it is
                  what marks the row as undone. -->
             <div class="flex items-center gap-1">
-                <StatusPill status={item.status || 'Received'} />
+                <!-- PROTO: a cheque row shows the cheque's status; the payment status stays Received. -->
+                <StatusPill status={item.chequeStatus || item.status || 'Received'} />
                 {#if item.isReversed}
                     <ReversedBadgeIcon />
                 {/if}
@@ -308,7 +308,7 @@
                         hoveredReceiptId = null;
                         handleReceiptDownload(item);
                     }}
-                    disabled={!!downloadingItem || item.status === 'Returned'}
+                    disabled={!!downloadingItem || item.chequeStatus === 'Returned'}
                 >
                     {#if downloadingItem?.id === item.id}
                         <LoadingSpinnerIcon size={16} class="animate-spin" />
@@ -322,7 +322,7 @@
                         >
                             <path
                                 d="M15.9782 4.70517L15.869 3.61206C15.7721 2.64525 15.7246 2.16185 15.5043 1.79622C15.311 1.47467 15.0268 1.21757 14.6875 1.05734C14.3039 0.875 13.8167 0.875 12.8451 0.875H7.89903C6.92748 0.875 6.44123 0.875 6.0566 1.05734C5.71735 1.21757 5.43316 1.47467 5.23985 1.79622C5.02047 2.16185 4.97204 2.64525 4.87517 3.61206L4.76595 4.70422M15.9782 4.70517C15.3989 4.67478 14.6894 4.67383 13.791 4.67383H6.95312C6.0547 4.67383 5.34622 4.67288 4.76595 4.70422M15.9782 4.70517C16.7721 4.74791 17.3258 4.84857 17.795 5.0879C18.5097 5.4521 19.0909 6.03322 19.4551 6.74799C19.8691 7.56094 19.8691 8.62461 19.8691 10.752V11.5117C19.8691 13.1072 19.8691 13.905 19.5586 14.5147C19.2854 15.0508 18.8496 15.4866 18.3135 15.7598C17.7893 16.0266 17.1264 16.0637 15.9345 16.0694M4.76595 4.70422C3.97199 4.74696 3.41832 4.84857 2.94916 5.0879C2.2344 5.4521 1.65327 6.03322 1.28907 6.74799C0.875 7.56094 0.875 8.62461 0.875 10.752V11.5117C0.875 13.1072 0.875 13.905 1.18555 14.5147C1.4587 15.0508 1.89455 15.4866 2.43062 15.7598C2.95486 16.0266 3.61775 16.0637 4.80964 16.0694L4.55417 16.964C4.2721 17.9498 4.13155 18.4436 4.24266 18.833C4.33956 19.1749 4.56075 19.4683 4.86282 19.6555C5.20756 19.8691 5.72041 19.8691 6.74609 19.8691H13.9981C15.0237 19.8691 15.5366 19.8691 15.8823 19.6555C16.184 19.4681 16.4048 19.1748 16.5015 18.833C16.6126 18.4436 16.472 17.9498 16.19 16.964L15.9345 16.0694M15.9345 16.0694L15.7512 15.4255C15.5242 14.6353 15.4122 14.2402 15.1814 13.9468C14.9781 13.6884 14.7103 13.4862 14.4064 13.3627C14.0607 13.2212 13.6495 13.2212 12.828 13.2212H7.91613C7.09558 13.2212 6.68341 13.2212 6.33866 13.3636C6.03447 13.4881 5.76778 13.6893 5.56465 13.9477C5.33292 14.2412 5.22086 14.6363 4.99483 15.4264L4.81059 16.0703M12.2715 8.47266H12.2724" 
-                                stroke={item.status === 'Returned' ? '#D7CCFF' : '#623CEA'}
+                                stroke={item.chequeStatus === 'Returned' ? '#D7CCFF' : '#623CEA'}
                                 stroke-width="1.75" 
                                 stroke-linecap="round" 
                                 stroke-linejoin="round"
@@ -331,7 +331,7 @@
                     {/if}
                 </button>
 
-                {#if hoveredReceiptId === item.id && !downloadingItem && item.status !== 'Returned'}
+                {#if hoveredReceiptId === item.id && !downloadingItem && item.chequeStatus !== 'Returned'}
                     <!-- left-1/2 + -translate-x-1/2 centres the tooltip on the
                          cell, which centres the button. -->
                     <div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 z-50 whitespace-nowrap">

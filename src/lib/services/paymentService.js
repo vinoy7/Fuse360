@@ -41,8 +41,8 @@ export async function getPaymentsByType(businessId, paymentType) {
 		bankId: c.bankId,
 		chequeBank: BANKS_NAME_CONSTANTS.find((b) => b.id === c.bankId)?.name || '',
 		chequeDate: c.chequeDate,
-		// A returned cheque's payment reads Returned; pending and cleared both read Received.
-		status: c.status === 'Returned' ? 'Returned' : 'Received',
+		// The payment itself always reads Received; the cheque lifecycle lives in chequeStatus.
+		status: 'Received',
 		returnReason: c.returnReason,
 		chequeStatus: c.status,
 		clearedOn: c.clearedOn,

@@ -66,7 +66,8 @@
     let bankName = $derived(
         BANKS_NAME_CONSTANTS.find((bank) => bank.id === activeRecord?.bankId)?.name || '-'
     );
-    let isReturned = $derived(activeRecord?.status === 'Returned');
+    // PROTO: a returned cheque keeps payment status Received; chequeStatus carries the return.
+    let isReturned = $derived(activeRecord?.chequeStatus === 'Returned');
     // Cheques only: Pending Deposit until someone confirms it cleared or returned.
     let isChequeCleared = $derived(activeRecord?.chequeStatus === 'Cleared');
     let showClearModal = $state(false);
