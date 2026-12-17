@@ -4,7 +4,6 @@
     import { fade, scale } from 'svelte/transition';
     import InputField from '$lib/components/inputs/inputField.svelte';
     import PrimaryButton from '$lib/components/buttons/primaryButton.svelte';
-    import ChequeClearIcon from '$lib/components/icons/payments/chequeClearIcon.svelte';
 
     let {
         showModal = false,
@@ -51,8 +50,9 @@
             transition:scale={{ duration: 200, start: 0.95 }}
             onclick={(e) => e.stopPropagation()}
         >
-            <div class="mb-4 flex items-center justify-center rounded-full bg-[#F3F0FF] p-3">
-                <ChequeClearIcon size={32} />
+            <!-- Design system illustration "Mark as Cleared": 32px icon on #EDE8FF. -->
+            <div class="mb-4 flex items-center justify-center rounded-full bg-[#EDE8FF] p-3">
+                <img src="/chequeCleared.svg" alt="" width="32" height="32" class="block" />
             </div>
 
             <h2 class="mb-2 text-center text-lg font-semibold text-[#101828]">
@@ -60,7 +60,7 @@
             </h2>
 
             <p class="mb-4 text-center tracking-[-0.32px] text-[#939596]">
-                Enter the reference number from the bank statement to confirm this cheque has been cleared.
+                Once this payment is marked as cleared, the amount will be deducted from the vendor’s Total Due.
             </p>
 
             <div class="mb-2 w-full">
