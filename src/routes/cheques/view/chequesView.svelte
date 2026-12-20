@@ -145,7 +145,7 @@
 			class="flex h-full w-full flex-col gap-3 rounded-xl bg-[#FFFFFF] p-4 shadow-[0px_0px_6px_0px_#0000000A,0px_1px_3px_0px_#00000005]"
 		>
 			<div
-				class="grid shrink-0 divide-x divide-(--Grey-75,#EDEDED) rounded-[10px] border border-(--Grey-75,#EDEDED) bg-white"
+				class="grid shrink-0 gap-3"
 				style="grid-template-columns: repeat({statCards.length}, minmax(0, 1fr));"
 			>
 				{#each statCards as card (card.status)}

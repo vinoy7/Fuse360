@@ -134,7 +134,7 @@
     {columns}
     onRowClick={handleRowClick}
     actionColumnWidth="5%"
-    initialSort={{ key: 'chequeDate', direction: 'asc' }}
+    initialSort={{ key: 'chequeDate', direction: 'desc' }}
     emptyTitle={computedEmptyTitle}
     highlightedPaymentId={highlightedChequeId}
     emptyImage={searchQuery.trim() !== '' ? '/notFound.svg' : '/manualOrders.svg'}
