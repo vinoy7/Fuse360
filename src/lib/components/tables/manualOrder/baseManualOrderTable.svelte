@@ -180,7 +180,7 @@
                 {:else}
                     {#each sortedItems as item, index (item._raw?._id || `${item.id}-${index}`)}
                       <tr 
-                            class="h-14 cursor-pointer border-b border-[#EDEDED] transition-colors duration-200 hover:bg-[#FAFAFA] {rowClass(item)}"
+                            class="h-14 cursor-pointer border-b border-[#EDEDED] transition-colors duration-200 [&:not(:has([data-no-row-hover]:hover))]:hover:bg-[#FAFAFA] {rowClass(item)}"
                             class:bg-[#FFF9F2]={checkHighlight(item)}
                             onclick={() => onRowClick && onRowClick(item)}
                       >

@@ -111,6 +111,7 @@
                     buttonTitle="Close" 
                     buttonType="secondary" 
                     buttonWidth="100%" 
+                    buttonHeight="40px" 
                     handleButtonClick={handleClose} 
                 />
                 
@@ -118,6 +119,7 @@
                     buttonTitle="Mark as Returned" 
                     buttonType="primary" 
                     buttonWidth="100%" 
+                    buttonHeight="40px" 
                     buttonDisabled={!selectedReason}
                     handleButtonClick={onConfirm} 
                 />

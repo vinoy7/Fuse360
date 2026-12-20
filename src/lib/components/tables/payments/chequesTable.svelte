@@ -186,7 +186,8 @@
         {:else if key === 'actions'}
             <!-- svelte-ignore a11y_click_events_have_key_events -->
             <!-- svelte-ignore a11y_no_static_element_interactions -->
-            <div class="flex items-center gap-4" onclick={(e) => e.stopPropagation()}>
+            <!-- data-no-row-hover: the row hover is off while the pointer is on these buttons (base table) -->
+            <div class="flex items-center gap-4" data-no-row-hover onclick={(e) => e.stopPropagation()}>
                 <PrimaryButton
                     buttonType="tertiary"
                     buttonTitle="Returned"

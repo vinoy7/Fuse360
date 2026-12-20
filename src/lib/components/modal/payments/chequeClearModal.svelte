@@ -83,6 +83,7 @@
                     buttonTitle="Close"
                     buttonType="secondary"
                     buttonWidth="100%"
+                    buttonHeight="40px"
                     handleButtonClick={handleClose}
                 />
 
@@ -90,6 +91,7 @@
                     buttonTitle="Mark as Cleared"
                     buttonType="primary"
                     buttonWidth="100%"
+                    buttonHeight="40px"
                     buttonDisabled={!bankReference.trim()}
                     showSpinner={loading}
                     handleButtonClick={onConfirm}
