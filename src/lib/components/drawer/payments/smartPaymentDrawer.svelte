@@ -76,6 +76,8 @@
             : record?.dateTime || record?.date;
     // Cheques only: Pending Deposit until someone confirms it cleared or returned.
     let isChequeCleared = $derived(activeRecord?.chequeStatus === 'Cleared');
+    // PROTO: a cheque payment's Status row shows its cheque status (Pending Deposit / Cleared / Returned).
+    let isCheque = $derived(activeRecord?.paymentMode?.toLowerCase() === 'cheque');
     let showClearModal = $state(false);
     let isClearing = $state(false);
 
@@ -356,9 +358,11 @@
                         ? 'Reversed'
                         : isRefund
                             ? 'Paid'
-                            : isReversed
-                                ? 'Received'
-                                : activeRecord?.status || 'Received'}
+                            : isCheque && activeRecord?.chequeStatus
+                                ? activeRecord.chequeStatus
+                                : isReversed
+                                    ? 'Received'
+                                    : activeRecord?.status || 'Received'}
                 />
 
                 <!-- Nothing has been recorded on an unpaid sale yet, so every
@@ -428,9 +432,9 @@
                         />
                     {/if}
 
-                    {#if activeRecord?.paymentMode?.toLowerCase() === 'cheque' && activeRecord?.chequeStatus}
+                    <!-- PROTO: no separate Cheque Status row; the Status row at the top shows it. -->
+                    {#if isCheque && (isChequeCleared || isReturned)}
                         <DetailRow divider />
-                        <DetailRow label="Cheque Status" status={activeRecord.chequeStatus} />
                         {#if isChequeCleared}
                             <DetailRow
                                 label="Cleared On"
@@ -466,7 +470,12 @@
             <div class="mt-6">
                 <DetailsSection nested title="Original Payment Details">
                     <DetailsSection>
-                        <DetailRow label="Status" status={originalPayment.status || 'Received'} />
+                        <DetailRow
+                            label="Status"
+                            status={(originalPayment.paymentMode?.toLowerCase() === 'cheque' && originalPayment.chequeStatus) ||
+                                originalPayment.status ||
+                                'Received'}
+                        />
                         <DetailRow label="Payment Number" value={originalPayment.paymentNumber} />
                         
                         {#if originalPayment.backdatedPaymentDate}
