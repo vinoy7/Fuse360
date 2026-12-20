@@ -201,7 +201,10 @@
                             {#if actionColumn === 'show'}
                                 <td class="p-0" style:width={actionColumnWidth}>
                                     <div class="flex p-4 items-center justify-center h-full">
-                                        <RowArrowIcon size={8} />
+                                        <!-- PROTO: hover state on the chevron, same tint as a tertiary button (not in the real app) -->
+                                        <span class="flex size-7 shrink-0 items-center justify-center rounded-md transition-colors duration-200 hover:bg-[#F3F0FF]">
+                                            <RowArrowIcon size={8} />
+                                        </span>
                                     </div>
                                 </td>
                             {/if}
