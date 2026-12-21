@@ -78,7 +78,7 @@
 
             <div class="mb-2 w-full">
                 <DropdownInput
-                    title="Select a Reason"
+                    title="Reason"
                     isMandatory={true}
                     placeholder="Select Reason"
                     isSearchable={false}
