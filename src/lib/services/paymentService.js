@@ -1,6 +1,6 @@
 // PROTO MOCK of paymentService: same exports and row shape as the real one,
 // backed by the mock cheque data instead of Supabase.
-import { readCheques, writeCheques, OTHER_PAYMENTS, TODAY, CURRENT_USER } from '$lib/mock/chequeData';
+import { readCheques, writeCheques, OTHER_PAYMENTS, TODAY, CURRENT_USER, nowTime } from '$lib/mock/chequeData';
 import { BANKS_NAME_CONSTANTS } from '$lib/utils/constants/CommonConstants';
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -46,8 +46,10 @@ export async function getPaymentsByType(businessId, paymentType) {
 		returnReason: c.returnReason,
 		chequeStatus: c.status,
 		clearedOn: c.clearedOn,
+		clearedTime: c.clearedTime,
 		bankReference: c.bankReference,
 		returnedOn: c.returnedOn,
+		returnedTime: c.returnedTime,
 		clearedBy: c.clearedBy,
 		returnedBy: c.returnedBy
 	}));
@@ -71,10 +73,10 @@ export async function markPaymentAsReturned(paymentId, reason) {
 	const list = readCheques();
 	const cheque = list.find((c) => c.id === paymentId);
 	if (cheque) {
-		Object.assign(cheque, { status: 'Returned', returnReason: reason, returnedOn: TODAY, returnedBy: CURRENT_USER });
+		Object.assign(cheque, { status: 'Returned', returnReason: reason, returnedOn: TODAY, returnedTime: nowTime(), returnedBy: CURRENT_USER });
 		writeCheques(list);
 	}
-	return { success: true };
+	return { success: true, returnedTime: cheque?.returnedTime };
 }
 
 // Not part of the cheque prototype.

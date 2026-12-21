@@ -113,11 +113,12 @@
     async function handleMarkAsReturned(payment, reason) {
         if (!payment) return;
         try {
-            await markPaymentAsReturned(payment.id, reason);
+            const { returnedTime } = await markPaymentAsReturned(payment.id, reason);
             payment.chequeStatus = 'Returned';
             payment.returnReason = reason;
             // PROTO: same values the mock service stores
             payment.returnedOn = TODAY;
+            payment.returnedTime = returnedTime;
             payment.returnedBy = CURRENT_USER;
             tableData = [...tableData];
             selectedPayment = payment;
@@ -132,11 +133,12 @@
     // cheque return is.
     async function handleMarkAsCleared(payment, bankReference) {
         if (!payment) return;
-        await markChequeAsCleared(payment.id, bankReference);
+        const { clearedTime } = await markChequeAsCleared(payment.id, bankReference);
         payment.chequeStatus = 'Cleared';
         payment.bankReference = bankReference;
         // PROTO: same values the mock service stores
         payment.clearedOn = TODAY;
+        payment.clearedTime = clearedTime;
         payment.clearedBy = CURRENT_USER;
         tableData = [...tableData];
         selectedPayment = payment;

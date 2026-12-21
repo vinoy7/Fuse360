@@ -69,6 +69,9 @@ function seed() {
 // The user the prototype is signed in as: whoever clears or returns a cheque here.
 export const CURRENT_USER = STAFF[0];
 
+// Clock time ("13:07") stored when a cheque is cleared or returned here. The date stays TODAY.
+export const nowTime = () => new Date().toTimeString().slice(0, 5);
+
 // Seeded cheques (and data stored before these fields existed) get a staff
 // member as the one who cleared or returned them.
 function withSettledBy(list) {
@@ -76,6 +79,16 @@ function withSettledBy(list) {
 		const staff = STAFF[(i + 1) % STAFF.length];
 		if (c.status === 'Cleared' && !c.clearedBy) c.clearedBy = staff;
 		if (c.status === 'Returned' && !c.returnedBy) c.returnedBy = staff;
+		// Same for the time of day it was cleared or returned (working hours).
+		let time = `${9 + ((i * 7) % 8)}:${String((i * 13) % 60).padStart(2, '0')}`;
+		// Settled the day it was recorded: keep it after the recorded time.
+		const mins = (t) => +t.split(':')[0] * 60 + +t.split(':')[1];
+		if ((c.clearedOn || c.returnedOn) === c.receivedDate && mins(time) <= mins(c.receivedTime)) {
+			const m = Math.min(mins(c.receivedTime) + 45, 23 * 60 + 59);
+			time = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+		}
+		if (c.status === 'Cleared' && !c.clearedTime) c.clearedTime = time;
+		if (c.status === 'Returned' && !c.returnedTime) c.returnedTime = time;
 	});
 	return list;
 }

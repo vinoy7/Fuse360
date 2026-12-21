@@ -1,6 +1,6 @@
 // PROTO MOCK service for cheque management. Same shape a real
 // `/api/cheque/*`-backed service would return; data lives in localStorage.
-import { readCheques, writeCheques, TODAY, CURRENT_USER } from '$lib/mock/chequeData';
+import { readCheques, writeCheques, TODAY, CURRENT_USER, nowTime } from '$lib/mock/chequeData';
 import { BANKS_NAME_CONSTANTS } from '$lib/utils/constants/CommonConstants';
 
 export const CHEQUE_STATUSES = ['Pending Deposit', 'Cleared', 'Returned'];
@@ -11,6 +11,14 @@ export const formatChequeDate = (iso) =>
 	iso
 		? new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit' })
 		: '-';
+
+// Drawer rows: full month, with the time when there is one ("December 16, 2026, 1:07 PM").
+export const formatChequeDateTime = (iso, time) => {
+	if (!iso) return null;
+	const d = new Date(`${iso}T${(time || '00:00').padStart(5, '0')}:00`);
+	const date = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: '2-digit' });
+	return time ? `${date}, ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}` : date;
+};
 
 function toRow(c) {
 	return {
@@ -33,7 +41,7 @@ export async function markChequeAsCleared(chequeId, bankReference) {
 	const list = readCheques();
 	const cheque = list.find((c) => c.id === chequeId);
 	if (!cheque) throw new Error('Cheque not found');
-	Object.assign(cheque, { status: 'Cleared', bankReference, clearedOn: TODAY, clearedBy: CURRENT_USER });
+	Object.assign(cheque, { status: 'Cleared', bankReference, clearedOn: TODAY, clearedTime: nowTime(), clearedBy: CURRENT_USER });
 	writeCheques(list);
 	return toRow(cheque);
 }
@@ -43,7 +51,7 @@ export async function markChequeAsReturned(chequeId, reason) {
 	const list = readCheques();
 	const cheque = list.find((c) => c.id === chequeId);
 	if (!cheque) throw new Error('Cheque not found');
-	Object.assign(cheque, { status: 'Returned', returnReason: reason, returnedOn: TODAY, returnedBy: CURRENT_USER });
+	Object.assign(cheque, { status: 'Returned', returnReason: reason, returnedOn: TODAY, returnedTime: nowTime(), returnedBy: CURRENT_USER });
 	writeCheques(list);
 	return toRow(cheque);
 }

@@ -10,6 +10,7 @@
     import CashDenominationSummaryCard from './cashDenominationSummaryCard.svelte';
     import DetailsSection from './detailsSection.svelte';
     import DetailRow from './detailRow.svelte';
+    import { formatChequeDateTime } from '$lib/services/chequeService';
     import PinScreenComponent from '$lib/components/forms/pinScreenComponent.svelte';
     import LottieLoader from '$lib/components/loading/lottieLoader.svelte';
     import { BANKS_NAME_CONSTANTS } from '$lib/utils/constants/CommonConstants';
@@ -438,17 +439,13 @@
                         {#if isChequeCleared}
                             <DetailRow
                                 label="Cleared On"
-                                value={activeRecord?.clearedOn
-                                    ? new Date(activeRecord.clearedOn + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: '2-digit' })
-                                    : null}
+                                value={formatChequeDateTime(activeRecord?.clearedOn, activeRecord?.clearedTime)}
                             />
                             <DetailRow label="Bank Reference Number" value={activeRecord?.bankReference} />
                         {:else if isReturned}
                             <DetailRow
                                 label="Returned On"
-                                value={activeRecord?.returnedOn
-                                    ? new Date(activeRecord.returnedOn + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: '2-digit' })
-                                    : null}
+                                value={formatChequeDateTime(activeRecord?.returnedOn, activeRecord?.returnedTime)}
                             />
                             <DetailRow label="Reason for Return" value={activeRecord?.returnReason} />
                         {/if}

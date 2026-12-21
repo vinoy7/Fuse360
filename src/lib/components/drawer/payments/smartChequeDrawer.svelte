@@ -6,6 +6,7 @@
     import { formatAndSplitMonetaryValue, getVendorLogo } from '$lib/utils/GlobalUtilityFunction';
     import DetailsSection from './detailsSection.svelte';
     import DetailRow from './detailRow.svelte';
+    import { formatChequeDateTime } from '$lib/services/chequeService';
 
     let { chequeDetails, onClose, onMarkAsCleared, onMarkAsReturned, onPrintReceipt, isPrintingReceipt = false } = $props();
 
@@ -50,7 +51,7 @@
                 <!-- Rows follow smartPaymentDrawer's order for a cheque payment.
                      No Status row: the tab already says it. -->
                 <DetailRow label="Payment Number" value={chequeDetails?.paymentNumber} />
-                <DetailRow label="Recorded On" value={longDate(chequeDetails?.receivedDate)} />
+                <DetailRow label="Recorded On" value={formatChequeDateTime(chequeDetails?.receivedDate, chequeDetails?.receivedTime)} />
 
                 <DetailRow divider />
 
@@ -60,11 +61,11 @@
                 <DetailRow label="Cheque Number" value={chequeDetails?.chequeNumber} />
                 {#if chequeDetails?.status === 'Cleared'}
                     <DetailRow divider />
-                    <DetailRow label="Cleared On" value={longDate(chequeDetails?.clearedOn)} />
+                    <DetailRow label="Cleared On" value={formatChequeDateTime(chequeDetails?.clearedOn, chequeDetails?.clearedTime)} />
                     <DetailRow label="Bank Reference Number" value={chequeDetails?.bankReference} />
                 {:else if chequeDetails?.status === 'Returned'}
                     <DetailRow divider />
-                    <DetailRow label="Returned On" value={longDate(chequeDetails?.returnedOn)} />
+                    <DetailRow label="Returned On" value={formatChequeDateTime(chequeDetails?.returnedOn, chequeDetails?.returnedTime)} />
                     <DetailRow label="Reason for Return" value={chequeDetails?.returnReason} />
                 {/if}
 
