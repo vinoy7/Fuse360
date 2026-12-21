@@ -59,8 +59,8 @@
                 Mark as Cleared
             </h2>
 
-            <p class="mb-4 text-center tracking-[-0.32px] text-balance text-[#939596]">
-                Enter the reference number from the bank statement to confirm this cheque has been cleared.
+            <p class="mb-4 text-center tracking-[-0.32px] text-[#939596]">
+                Enter the reference number from the bank statement to confirm this cheque<br />has been cleared.
             </p>
 
             <div class="mb-2 w-full">
